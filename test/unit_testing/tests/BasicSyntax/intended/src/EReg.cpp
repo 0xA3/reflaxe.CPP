@@ -3,6 +3,7 @@
 #include <deque>
 #include <functional>
 #include <memory>
+#include <optional>
 #include <regex>
 #include <string>
 #include "_AnonStructs.h"
@@ -195,7 +196,7 @@ std::string EReg::replace(std::string s, std::string by) {
 
 		while(i < (int)(a->size())) {
 			std::string k = (*a)[i];
-			std::optional<int> c = k[0];
+			std::optional<int> c = ((0) >= 0 && static_cast<int>(0) < static_cast<int>(k.size()) ? std::optional<int>(static_cast<unsigned char>(k[0])) : std::optional<int>());
 
 			if((c.value() >= 49) && (c.value() <= 57)) {
 				std::optional<std::string> tempMaybeString;

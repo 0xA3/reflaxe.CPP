@@ -4,6 +4,7 @@
 #include <deque>
 #include <iostream>
 #include <memory>
+#include <optional>
 #include <string>
 #include "_AnonStructs.h"
 #include "HxString.h"
@@ -31,7 +32,7 @@ void Main::main() {
 	Main::assert(str == "Test"s, haxe::shared_anon<haxe::PosInfos>("Main"s, "test/unit_testing/tests/String/Main.hx"s, 19, "main"s));
 	Main::assert(std::string(1, 65) == "A"s, haxe::shared_anon<haxe::PosInfos>("Main"s, "test/unit_testing/tests/String/Main.hx"s, 21, "main"s));
 	Main::assert(std::string(1, 70) == "F"s, haxe::shared_anon<haxe::PosInfos>("Main"s, "test/unit_testing/tests/String/Main.hx"s, 22, "main"s));
-	Main::assert(str[1] == 101, haxe::shared_anon<haxe::PosInfos>("Main"s, "test/unit_testing/tests/String/Main.hx"s, 24, "main"s));
+	Main::assert(((1) >= 0 && static_cast<int>(1) < static_cast<int>(str.size()) ? std::optional<int>(static_cast<unsigned char>(str[1])) : std::optional<int>()) == 101, haxe::shared_anon<haxe::PosInfos>("Main"s, "test/unit_testing/tests/String/Main.hx"s, 24, "main"s));
 	Main::assert((int)(str.find("es"s)) == 1, haxe::shared_anon<haxe::PosInfos>("Main"s, "test/unit_testing/tests/String/Main.hx"s, 26, "main"s));
 	Main::assert((int)(str.find("Hey"s)) == -1, haxe::shared_anon<haxe::PosInfos>("Main"s, "test/unit_testing/tests/String/Main.hx"s, 27, "main"s));
 	Main::assert((int)(str.find("Te"s, (std::size_t)(2))) == -1, haxe::shared_anon<haxe::PosInfos>("Main"s, "test/unit_testing/tests/String/Main.hx"s, 28, "main"s));

@@ -35,7 +35,7 @@ public:
 			});
 		} else if(name == "charCodeAt") {
 			return Dynamic::makeFunc<std::string>(d, [](std::string* o, std::deque<Dynamic> args) {
-				return makeDynamic((*o)[args[0].asType<int>()]);
+				return makeDynamic(((args[0].asType<int>()) >= 0 && static_cast<int>(args[0].asType<int>()) < static_cast<int>((*o).size()) ? std::optional<int>(static_cast<unsigned char>((*o)[args[0].asType<int>()])) : std::optional<int>()));
 			});
 		} else if(name == "toUpperCase") {
 			return Dynamic::makeFunc<std::string>(d, [](std::string* o, std::deque<Dynamic> args) {

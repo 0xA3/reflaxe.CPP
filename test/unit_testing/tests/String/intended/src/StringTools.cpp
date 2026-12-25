@@ -2,6 +2,7 @@
 
 #include <deque>
 #include <memory>
+#include <optional>
 #include <string>
 #include "HxArray.h"
 #include "HxString.h"
@@ -142,7 +143,7 @@ bool StringTools::endsWith(std::string s, std::string end) {
 }
 
 bool StringTools::isSpace(std::string s, int pos) {
-	std::optional<int> c = s[pos];
+	std::optional<int> c = ((pos) >= 0 && static_cast<int>(pos) < static_cast<int>(s.size()) ? std::optional<int>(static_cast<unsigned char>(s[pos])) : std::optional<int>());
 
 	return ((c.value() > 8) && (c.value() < 14)) || (c == 32);
 }

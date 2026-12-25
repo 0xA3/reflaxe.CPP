@@ -2,6 +2,13 @@
 
 #include "_AnonUtils.h"
 
+namespace haxe {
+
+struct AnonStruct0;
+template<typename K, typename V> struct AnonStruct1;
+
+}
+
 #include <optional>
 
 namespace haxe {
