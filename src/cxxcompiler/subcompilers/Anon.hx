@@ -217,7 +217,12 @@ class Anon extends SubCompiler {
 					// For callbacks, we don't convert "o" until calling the function.
 					// This is so if a smart pointer is captured, the lambda will keep it alive,
 					// and it is only converted into a reference when necessary.
-					templateFunctionAssigns.push(f.name + " = [=](" + declArgs + ") { return " + o + "." + f.name + "(" + callArgs + "); };");
+					if(f.name == "iterator" && args.length == 0) {
+						final iteratorType = TComp.compileType(ret, f.pos ?? PositionHelper.unknownPos(), true);
+						templateFunctionAssigns.push(f.name + " = [=](" + declArgs + ") { return haxe::make_iterator_from_object<" + iteratorType + ">(o); };");
+					} else {
+						templateFunctionAssigns.push(f.name + " = [=](" + declArgs + ") { return " + o + "." + f.name + "(" + callArgs + "); };");
+					}
 				}
 				case _: {
 					templateConstructorAssigns.push(f.name + "(" + (f.optional ? ("extract_" + f.name + "(" + o + ")") : (o + "." + f.name)) + ")");
@@ -451,6 +456,38 @@ ${unwrapMMSmartPtr.tab()}
 
 	template<typename T, typename U = typename _unwrap_mm<T>::inner>
 	static inline U& unwrap(T in) { return _unwrap_mm<T>::get(in); }
+
+}
+
+// ---------------------------------------------------------------------
+
+// haxe::make_iterator_from_object
+// Supports converting Array values into the Iterable anonymous structure.
+namespace haxe {
+
+	template<typename T>
+	struct _is_deque_ptr : std::false_type {};
+
+	template<typename E>
+	struct _is_deque_ptr<${Compiler.SharedPtrClassCpp}<std::deque<E>>> : std::true_type {};
+
+	template<typename E>
+	struct _is_deque_ptr<std::deque<E>*> : std::true_type {};
+
+	template<typename IteratorType, typename T_>
+	${Compiler.SharedPtrClassCpp}<IteratorType> make_iterator_from_object(T_ o) {
+		if constexpr(_is_deque_ptr<T_>::value) {
+			struct _DequeIteratorAdapter {
+				T_ arr;
+				int index = 0;
+				bool hasNext() const { return index < (int)haxe::unwrap(arr).size(); }
+				auto next() { return haxe::unwrap(arr)[index++]; }
+			};
+			return ${Compiler.SharedPtrMakeCpp}<IteratorType>(${Compiler.SharedPtrMakeCpp}<_DequeIteratorAdapter>(_DequeIteratorAdapter{o}));
+		} else {
+			return haxe::unwrap(o).iterator();
+		}
+	}
 
 }
 

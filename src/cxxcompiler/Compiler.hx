@@ -769,6 +769,8 @@ class Compiler extends reflaxe.DirectToStringCompiler {
 			if(UniquePtrInclude[0] != SharedPtrInclude[0]) {
 				content += "#include " + IComp.wrapInclude(UniquePtrInclude[0], UniquePtrInclude[1]) + "\n";
 			}
+			content += "#include <deque>\n";
+			content += "#include <type_traits>\n";
 			content += "\n";
 			content += AComp.optionalInfoContent() + "\n\n";
 			setExtraFile(HeaderFolder + "/" + optionalInfoHeaderName, content);
@@ -1052,6 +1054,17 @@ class Compiler extends reflaxe.DirectToStringCompiler {
 	}
 
 	// ----------------------------
+	// Compiles a forward declaration for a named anonymous typedef.
+	public function compileNamedAnonForwardDeclare(defType: DefType): String {
+		final params = if(defType.params.length > 0) {
+			"template<" + defType.params.map(p -> "typename " + p.name).join(", ") + ">\n";
+		} else {
+			"";
+		};
+		return compileNamespaceStart(defType) + params + "struct " + defType.name + ";\n" + compileNamespaceEnd(defType);
+	}
+
+	// ----------------------------
 	// Compiles an typedef into C++.
 	public function compileAllTypedefs() {
 		for(t in storedTypedefs) {
@@ -1102,11 +1115,13 @@ class Compiler extends reflaxe.DirectToStringCompiler {
 
 		// Compile content
 		var content = "";
+		var anonForwardDeclare: Null<String> = null;
 		content += compileNamespaceStart(defType);
 		switch(defType.type) {
 			case TAnonymous(anonRef): {
 				IComp.addAnonTypeInclude(true);
 				content += AComp.compileNamedAnonTypeDefinition(defType, anonRef);
+				anonForwardDeclare = compileNamedAnonForwardDeclare(defType);
 			}
 			case _: {
 				// Compile the "type" the typedef is being assigned without any memory management
@@ -1135,6 +1150,9 @@ class Compiler extends reflaxe.DirectToStringCompiler {
 		// Compile headers
 		IComp.appendIncludesToExtraFileWithoutRepeats(headerFilePath, IComp.compileHeaderIncludes(), 1);
 		appendToExtraFile(headerFilePath, IComp.compileForwardDeclares(), 2);
+		if(anonForwardDeclare != null) {
+			appendToExtraFile(headerFilePath, anonForwardDeclare, 2);
+		}
 
 		// Output typedef
 		final name = defType.name;

@@ -6,6 +6,7 @@ import haxe.iterators.ArrayKeyValueIterator;
 @:dontGenerateDynamic
 @:unreflective
 @:filename("HxArray")
+@:headerInclude("algorithm", true)
 class HxArray {
 	public static function concat<T>(a: cxx.Ptr<Array<T>>, other: cxx.Ptr<Array<T>>): Array<T> {
 		final result = a.copy();
