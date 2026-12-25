@@ -364,6 +364,18 @@ class Anon extends SubCompiler {
 		return decls.join("\n\n");
 	}
 
+	function makeAllUnnamedForwardDeclares() {
+		final decls = [];
+		for(name => as in anonStructs) {
+			if(as.templates.length > 0) {
+				decls.push("template<" + as.templates.map(t -> "typename " + t).join(", ") + "> struct " + as.name + ";");
+			} else {
+				decls.push("struct " + as.name + ";");
+			}
+		}
+		return decls.join("\n");
+	}
+
 	function optionalInfoContent() {
 		// haxe::_unwrap_mm for smart pointers
 		final unwrapMMSmartPtr = #if cxx_smart_ptr_disabled "" #else

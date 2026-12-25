@@ -1089,7 +1089,11 @@ class Expressions extends SubCompiler {
 	}
 
 	inline function checkForPrimitiveStringAddition(strExpr: TypedExpr, primExpr: TypedExpr) {
-		return Main.getExprType(strExpr).isString() && Main.getExprType(primExpr).isPrimitive();
+		if(!Main.getExprType(strExpr).isString()) return false;
+		final primType = Main.getExprType(primExpr);
+		if(primType.isPrimitive() || primType.isCppNumberType()) return true;
+		final followed = Context.followWithAbstracts(primType);
+		return followed.isPrimitive() || followed.isCppNumberType();
 	}
 
 	function unopToCpp(op: Unop, e: TypedExpr, isPostfix: Bool): String {

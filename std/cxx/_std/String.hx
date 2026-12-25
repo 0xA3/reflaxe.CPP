@@ -103,7 +103,8 @@ extern class String {
 
 	@:makeThisValue
 	@:makeThisNotNull
-	@:nativeFunctionCode("{this}[{arg0}]")
+	@:addInclude("optional", true)
+	@:nativeFunctionCode("(({arg0}) >= 0 && static_cast<int>({arg0}) < static_cast<int>({this}.size()) ? std::optional<int>(static_cast<unsigned char>({this}[{arg0}])) : std::optional<int>())")
 	public function charCodeAt(index: Int): Null<Int>;
 
 	// ----------

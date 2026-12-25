@@ -754,6 +754,12 @@ class Compiler extends reflaxe.DirectToStringCompiler {
 		if(genAnonStructHeader) {
 			var content = "#pragma once\n\n";
 			content += "#include \"" + optionalInfoHeaderName + "\"\n\n";
+			final forwardDeclares = AComp.makeAllUnnamedForwardDeclares();
+			if(forwardDeclares.length > 0) {
+				content += "namespace haxe {\n\n";
+				content += forwardDeclares;
+				content += "\n\n}\n\n";
+			}
 			content += IComp.compileHeaderIncludes() + "\n\n";
 			content += "namespace haxe {\n\n";
 			content += anonContent;
