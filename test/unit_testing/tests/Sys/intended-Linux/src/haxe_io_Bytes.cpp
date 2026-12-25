@@ -17,24 +17,30 @@ std::shared_ptr<haxe::io::Bytes> haxe::io::Bytes::ofString(std::string s, std::o
 
 	while(i < (int)(s.size())) {
 		int tempNumber = 0;
-		int index = i++;
 
-		if((index < 0) || (index >= (int)(s.size()))) {
-			tempNumber = -1;
-		} else {
-			tempNumber = s.at(index);
+		{
+			int index = i++;
+
+			if((index < 0) || (index >= (int)(s.size()))) {
+				tempNumber = -1;
+			} else {
+				tempNumber = s.at(index);
+			};
 		};
 
 		int c = tempNumber;
 
 		if((55296 <= c) && (c <= 56319)) {
 			int tempLeft = 0;
-			int index = i++;
 
-			if((index < 0) || (index >= (int)(s.size()))) {
-				tempLeft = -1;
-			} else {
-				tempLeft = s.at(index);
+			{
+				int index = i++;
+
+				if((index < 0) || (index >= (int)(s.size()))) {
+					tempLeft = -1;
+				} else {
+					tempLeft = s.at(index);
+				};
 			};
 
 			c = (((c - 55232) << 10) | (tempLeft & 1023));

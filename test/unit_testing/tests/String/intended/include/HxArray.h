@@ -13,18 +13,27 @@ public:
 	template<typename T>
 	static std::shared_ptr<std::deque<T>> concat(std::deque<T>* a, std::deque<T>* other) {
 		std::shared_ptr<std::deque<T>> tempArray;
-		std::shared_ptr<std::deque<T>> result = std::make_shared<std::deque<T>>(std::deque<T>{});
-		int _g = 0;
-		std::deque<T>* _g1 = a;
 
-		while(_g < (int)(_g1->size())) {
-			T obj = (*_g1)[_g];
+		{
+			std::shared_ptr<std::deque<T>> result = std::make_shared<std::deque<T>>(std::deque<T>{});
 
-			++_g;
-			result->push_back(obj);
+			{
+				int _g = 0;
+				std::deque<T>* _g1 = a;
+
+				while(_g < (int)(_g1->size())) {
+					T obj = (*_g1)[_g];
+
+					++_g;
+
+					{
+						result->push_back(obj);
+					};
+				};
+			};
+
+			tempArray = result;
 		};
-
-		tempArray = result;
 
 		int _g_current = 0;
 		std::deque<T>* _g_array = other;

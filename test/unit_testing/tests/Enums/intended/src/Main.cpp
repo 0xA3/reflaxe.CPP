@@ -31,14 +31,20 @@ void Main::main() {
 		}
 		case 1: {
 			int _g = b->getEntry2().i;
-			int i = _g;
 
-			Main::assert(i == 123, haxe::shared_anon<haxe::PosInfos>("Main"s, "test/unit_testing/tests/Enums/Main.hx"s, 28, "main"s));
+			{
+				int i = _g;
+
+				Main::assert(i == 123, haxe::shared_anon<haxe::PosInfos>("Main"s, "test/unit_testing/tests/Enums/Main.hx"s, 28, "main"s));
+			};
 			break;
 		}
 		case 2: {
 
-			Main::assert(false, haxe::shared_anon<haxe::PosInfos>("Main"s, "test/unit_testing/tests/Enums/Main.hx"s, 30, "main"s));
+			{
+
+				Main::assert(false, haxe::shared_anon<haxe::PosInfos>("Main"s, "test/unit_testing/tests/Enums/Main.hx"s, 30, "main"s));
+			};
 			break;
 		}
 		default: {}
@@ -50,14 +56,20 @@ void Main::main() {
 		}
 		case 1: {
 
-			Main::assert(false, haxe::shared_anon<haxe::PosInfos>("Main"s, "test/unit_testing/tests/Enums/Main.hx"s, 35, "main"s));
+			{
+
+				Main::assert(false, haxe::shared_anon<haxe::PosInfos>("Main"s, "test/unit_testing/tests/Enums/Main.hx"s, 35, "main"s));
+			};
 			break;
 		}
 		case 2: {
 			std::string _g = c->getEntry3().s;
-			std::string s = _g;
 
-			Main::assert(s == "Test"s, haxe::shared_anon<haxe::PosInfos>("Main"s, "test/unit_testing/tests/Enums/Main.hx"s, 37, "main"s));
+			{
+				std::string s = _g;
+
+				Main::assert(s == "Test"s, haxe::shared_anon<haxe::PosInfos>("Main"s, "test/unit_testing/tests/Enums/Main.hx"s, 37, "main"s));
+			};
 			break;
 		}
 		default: {}

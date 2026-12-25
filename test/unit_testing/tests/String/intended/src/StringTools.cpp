@@ -17,41 +17,50 @@ std::string StringTools::htmlEscape(std::string s, std::optional<bool> quotes) {
 
 	while(_g_offset < (int)(_g_s.size())) {
 		int tempNumber = 0;
-		int tempNumber1 = 0;
-		std::string s2 = _g_s;
-		int index = _g_offset++;
-		int tempNumber2 = 0;
 
-		if((index < 0) || (index >= (int)(s2.size()))) {
-			tempNumber2 = -1;
-		} else {
-			tempNumber2 = s2.at(index);
-		};
+		{
+			int tempNumber1 = 0;
 
-		int c = tempNumber2;
+			{
+				std::string s2 = _g_s;
+				int index = _g_offset++;
+				int tempNumber2 = 0;
 
-		if((c >= 55296) && (c <= 56319)) {
-			int tempLeft = 0;
-			int index2 = index + 1;
+				if((index < 0) || (index >= (int)(s2.size()))) {
+					tempNumber2 = -1;
+				} else {
+					tempNumber2 = s2.at(index);
+				};
 
-			if((index2 < 0) || (index2 >= (int)(s2.size()))) {
-				tempLeft = -1;
-			} else {
-				tempLeft = s2.at(index2);
+				int c = tempNumber2;
+
+				if((c >= 55296) && (c <= 56319)) {
+					int tempLeft = 0;
+
+					{
+						int index2 = index + 1;
+
+						if((index2 < 0) || (index2 >= (int)(s2.size()))) {
+							tempLeft = -1;
+						} else {
+							tempLeft = s2.at(index2);
+						};
+					};
+
+					c = (((c - 55232) << 10) | (tempLeft & 1023));
+				};
+
+				tempNumber1 = c;
 			};
 
-			c = (((c - 55232) << 10) | (tempLeft & 1023));
+			int c = tempNumber1;
+
+			if(c >= 65536) {
+				_g_offset++;
+			};
+
+			tempNumber = c;
 		};
-
-		tempNumber1 = c;
-
-		int c = tempNumber1;
-
-		if(c >= 65536) {
-			_g_offset++;
-		};
-
-		tempNumber = c;
 
 		int code = tempNumber;
 
@@ -96,37 +105,68 @@ std::string StringTools::htmlEscape(std::string s, std::optional<bool> quotes) {
 
 std::string StringTools::htmlUnescape(std::string s) {
 	std::string tempResult;
-	std::shared_ptr<std::deque<std::string>> tempArray;
-	std::string tempString;
-	std::shared_ptr<std::deque<std::string>> tempArray1;
-	std::string tempString1;
-	std::shared_ptr<std::deque<std::string>> tempArray2;
-	std::string tempString2;
-	std::shared_ptr<std::deque<std::string>> tempArray3;
-	std::string tempString3;
-	std::shared_ptr<std::deque<std::string>> _this = HxString::split(s, "&gt;"s);
 
-	tempString3 = HxArray::join<std::string>(_this.get(), ">"s);
+	{
+		std::shared_ptr<std::deque<std::string>> tempArray;
 
-	std::string _this = tempString3;
+		{
+			std::string tempString;
 
-	tempArray3 = HxString::split(_this, "&lt;"s);
-	tempString2 = HxArray::join<std::string>(tempArray3.get(), "<"s);
+			{
+				std::shared_ptr<std::deque<std::string>> tempArray1;
 
-	std::string _this = tempString2;
+				{
+					std::string tempString1;
 
-	tempArray2 = HxString::split(_this, "&quot;"s);
-	tempString1 = HxArray::join<std::string>(tempArray2.get(), "\""s);
+					{
+						std::shared_ptr<std::deque<std::string>> tempArray2;
 
-	std::string _this = tempString1;
+						{
+							std::string tempString2;
 
-	tempArray1 = HxString::split(_this, "&#039;"s);
-	tempString = HxArray::join<std::string>(tempArray1.get(), "'"s);
+							{
+								std::shared_ptr<std::deque<std::string>> tempArray3;
 
-	std::string _this = tempString;
+								{
+									std::string tempString3;
 
-	tempArray = HxString::split(_this, "&amp;"s);
-	tempResult = HxArray::join<std::string>(tempArray.get(), "&"s);
+									{
+										std::shared_ptr<std::deque<std::string>> _this = HxString::split(s, "&gt;"s);
+
+										tempString3 = HxArray::join<std::string>(_this.get(), ">"s);
+									};
+
+									std::string _this = tempString3;
+
+									tempArray3 = HxString::split(_this, "&lt;"s);
+								};
+
+								tempString2 = HxArray::join<std::string>(tempArray3.get(), "<"s);
+							};
+
+							std::string _this = tempString2;
+
+							tempArray2 = HxString::split(_this, "&quot;"s);
+						};
+
+						tempString1 = HxArray::join<std::string>(tempArray2.get(), "\""s);
+					};
+
+					std::string _this = tempString1;
+
+					tempArray1 = HxString::split(_this, "&#039;"s);
+				};
+
+				tempString = HxArray::join<std::string>(tempArray1.get(), "'"s);
+			};
+
+			std::string _this = tempString;
+
+			tempArray = HxString::split(_this, "&amp;"s);
+		};
+
+		tempResult = HxArray::join<std::string>(tempArray.get(), "&"s);
+	};
 
 	return tempResult;
 }
