@@ -111,24 +111,18 @@ std::shared_ptr<std::deque<std::string>> EReg::split(std::string s) {
 	while(true) {
 		if(this->matchSub(s, index, -1)) {
 			std::shared_ptr<haxe::AnonStruct0> pos = this->matchedPos();
+			std::string tempString;
+			int endIndex = pos->pos;
 
-			{
-				std::string tempString;
-
-				{
-					int endIndex = pos->pos;
-
-					if(endIndex < 0) {
-						tempString = s.substr(index);
-					} else {
-						tempString = s.substr(index, endIndex - index);
-					};
-				};
-
-				std::string x = tempString;
-
-				result->push_back(x);
+			if(endIndex < 0) {
+				tempString = s.substr(index);
+			} else {
+				tempString = s.substr(index, endIndex - index);
 			};
+
+			std::string x = tempString;
+
+			result->push_back(x);
 
 			if(pos->pos + pos->len <= index) {
 				break;
@@ -140,23 +134,18 @@ std::shared_ptr<std::deque<std::string>> EReg::split(std::string s) {
 				break;
 			};
 		} else {
-			{
-				std::string tempString1;
+			std::string tempString1;
+			int endIndex = -1;
 
-				{
-					int endIndex = -1;
-
-					if(endIndex < 0) {
-						tempString1 = s.substr(index);
-					} else {
-						tempString1 = s.substr(index, endIndex - index);
-					};
-				};
-
-				std::string x = tempString1;
-
-				result->push_back(x);
+			if(endIndex < 0) {
+				tempString1 = s.substr(index);
+			} else {
+				tempString1 = s.substr(index, endIndex - index);
 			};
+
+			std::string x = tempString1;
+
+			result->push_back(x);
 
 			break;
 		};
@@ -280,35 +269,26 @@ std::string EReg::map(std::string s, std::function<std::string(EReg)> f) {
 		if(offset >= (int)(s.size())) {
 			break;
 		} else if(!this->matchSub(s, offset, -1)) {
-			{
-				std::string x = s.substr(offset);
+			std::string x = s.substr(offset);
 
-				buf_b += Std::string(x);
-			};
+			buf_b += Std::string(x);
 
 			break;
 		};
 
 		std::shared_ptr<haxe::AnonStruct0> p = this->matchedPos();
+		std::string x = s.substr(offset, p->pos - offset);
 
-		{
-			std::string x = s.substr(offset, p->pos - offset);
+		buf_b += Std::string(x);
 
-			buf_b += Std::string(x);
-		};
-		{
-			std::string x = f((*this));
+		std::string x = f((*this));
 
-			buf_b += Std::string(x);
-		};
+		buf_b += Std::string(x);
 
 		if(p->len == 0) {
-			{
-				std::string x = s.substr(p->pos, 1);
+			std::string x = s.substr(p->pos, 1);
 
-				buf_b += Std::string(x);
-			};
-
+			buf_b += Std::string(x);
 			offset = p->pos + 1;
 		} else {
 			offset = p->pos + p->len;

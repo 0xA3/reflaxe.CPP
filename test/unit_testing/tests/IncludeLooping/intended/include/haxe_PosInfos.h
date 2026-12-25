@@ -10,6 +10,12 @@
 
 namespace haxe {
 
+struct PosInfos;
+
+}
+
+namespace haxe {
+
 // { className: String, fileName: String, lineNumber: Int, methodName: String, customParams: Null<Array<cxx.DynamicToString>> }
 struct PosInfos {
 

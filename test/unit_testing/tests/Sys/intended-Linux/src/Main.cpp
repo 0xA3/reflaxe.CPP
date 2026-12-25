@@ -8,12 +8,10 @@
 #include <deque>
 #include <filesystem>
 #include <iostream>
-#include <libgen.h>
 #include <memory>
 #include <stdlib.h>
 #include <string>
 #include <thread>
-#include <unistd.h>
 #include "_AnonStructs.h"
 #include "cxx_DynamicToString.h"
 #include "cxx_io_NativeOutput.h"

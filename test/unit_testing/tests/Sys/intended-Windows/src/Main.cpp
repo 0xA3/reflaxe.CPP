@@ -11,7 +11,6 @@
 #include <stdlib.h>
 #include <string>
 #include <thread>
-#include <windows.h>
 #include "_AnonStructs.h"
 #include "cxx_DynamicToString.h"
 #include "cxx_io_NativeOutput.h"
@@ -55,45 +54,36 @@ void Main::main() {
 	Main::assert(!Sys_GetEnv::getEnv(key).has_value(), haxe::shared_anon<haxe::PosInfos>("Main"s, "test/unit_testing/tests/Sys/Main.hx"s, 22, "main"s));
 
 	std::string tempString;
+	std::optional<std::string> tmp = val;
 
-	{
-		std::optional<std::string> tmp = val;
-
-		if(tmp.has_value()) {
-			tempString = tmp.value();
-		} else {
-			tempString = ""s;
-		};
+	if(tmp.has_value()) {
+		tempString = tmp.value();
+	} else {
+		tempString = ""s;
 	};
 
 	_putenv_s(key.c_str(), (tempString).c_str());
 	Main::assert(Sys_GetEnv::getEnv("Haxe2UC++ Test Value"s) == val, haxe::shared_anon<haxe::PosInfos>("Main"s, "test/unit_testing/tests/Sys/Main.hx"s, 24, "main"s));
 
 	std::string tempString1;
+	std::optional<std::string> tmp = ""s;
 
-	{
-		std::optional<std::string> tmp = ""s;
-
-		if(tmp.has_value()) {
-			tempString1 = tmp.value();
-		} else {
-			tempString1 = ""s;
-		};
+	if(tmp.has_value()) {
+		tempString1 = tmp.value();
+	} else {
+		tempString1 = ""s;
 	};
 
 	_putenv_s(key.c_str(), (tempString1).c_str());
 	Main::assert(!Sys_GetEnv::getEnv(key).has_value(), haxe::shared_anon<haxe::PosInfos>("Main"s, "test/unit_testing/tests/Sys/Main.hx"s, 26, "main"s));
 
 	std::string tempString2;
+	std::optional<std::string> tmp = "123"s;
 
-	{
-		std::optional<std::string> tmp = "123"s;
-
-		if(tmp.has_value()) {
-			tempString2 = tmp.value();
-		} else {
-			tempString2 = ""s;
-		};
+	if(tmp.has_value()) {
+		tempString2 = tmp.value();
+	} else {
+		tempString2 = ""s;
 	};
 
 	_putenv_s((key + "env_map"s).c_str(), (tempString2).c_str());

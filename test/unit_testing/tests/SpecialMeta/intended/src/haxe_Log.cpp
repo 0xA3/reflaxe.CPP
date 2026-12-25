@@ -2,7 +2,6 @@
 
 #include <deque>
 #include <functional>
-#include <iostream>
 #include <memory>
 #include <string>
 #include "cxx_DynamicToString.h"

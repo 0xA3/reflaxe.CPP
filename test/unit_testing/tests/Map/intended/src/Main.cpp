@@ -26,13 +26,10 @@ void Main::assert(bool b, std::optional<std::shared_ptr<haxe::PosInfos>> infos) 
 
 void Main::main() {
 	std::shared_ptr<haxe::ds::IntMap<int>> tempMap;
+	std::shared_ptr<haxe::ds::IntMap<int>> _g = std::make_shared<haxe::ds::IntMap<int>>();
 
-	{
-		std::shared_ptr<haxe::ds::IntMap<int>> _g = std::make_shared<haxe::ds::IntMap<int>>();
-
-		_g->set(1, 123);
-		tempMap = _g;
-	};
+	_g->set(1, 123);
+	tempMap = _g;
 
 	std::shared_ptr<haxe::ds::IntMap<int>> intMap2 = tempMap->copyOG();
 
@@ -69,39 +66,34 @@ void Main::main() {
 	Main::assert(sum == 123 + 222, haxe::shared_anon<haxe::PosInfos>("Main"s, "test/unit_testing/tests/Map/Main.hx"s, 45, "main"s));
 
 	int index = 0;
+	std::shared_ptr<haxe::IMap<int, int>> map = tempMap;
+	std::shared_ptr<Iterator<int>> test_keys = map->keys();
 
-	{
-		std::shared_ptr<haxe::IMap<int, int>> map = tempMap;
-		std::shared_ptr<Iterator<int>> test_keys = map->keys();
+	while(test_keys->hasNext()) {
+		int test_value = 0;
+		int test_key = 0;
+		int key = test_keys->next();
 
-		while(test_keys->hasNext()) {
-			int test_value = 0;
-			int test_key = 0;
-			int key = test_keys->next();
+		test_value = map->get(key).value();
+		test_key = key;
 
-			test_value = map->get(key).value();
-			test_key = key;
+		int _g = index++;
 
-			{
-				int _g = index++;
-
-				switch(_g) {
-					case 0: {
-						Main::assert(test_key == 1, haxe::shared_anon<haxe::PosInfos>("Main"s, "test/unit_testing/tests/Map/Main.hx"s, 51, "main"s));
-						Main::assert(test_value == 123, haxe::shared_anon<haxe::PosInfos>("Main"s, "test/unit_testing/tests/Map/Main.hx"s, 52, "main"s));
-						break;
-					}
-					case 1: {
-						Main::assert(test_key == 2, haxe::shared_anon<haxe::PosInfos>("Main"s, "test/unit_testing/tests/Map/Main.hx"s, 55, "main"s));
-						Main::assert(test_value == 222, haxe::shared_anon<haxe::PosInfos>("Main"s, "test/unit_testing/tests/Map/Main.hx"s, 56, "main"s));
-						break;
-					}
-					default: {
-						Main::assert(false, haxe::shared_anon<haxe::PosInfos>("Main"s, "test/unit_testing/tests/Map/Main.hx"s, 58, "main"s));
-						break;
-					}
-				};
-			};
+		switch(_g) {
+			case 0: {
+				Main::assert(test_key == 1, haxe::shared_anon<haxe::PosInfos>("Main"s, "test/unit_testing/tests/Map/Main.hx"s, 51, "main"s));
+				Main::assert(test_value == 123, haxe::shared_anon<haxe::PosInfos>("Main"s, "test/unit_testing/tests/Map/Main.hx"s, 52, "main"s));
+				break;
+			}
+			case 1: {
+				Main::assert(test_key == 2, haxe::shared_anon<haxe::PosInfos>("Main"s, "test/unit_testing/tests/Map/Main.hx"s, 55, "main"s));
+				Main::assert(test_value == 222, haxe::shared_anon<haxe::PosInfos>("Main"s, "test/unit_testing/tests/Map/Main.hx"s, 56, "main"s));
+				break;
+			}
+			default: {
+				Main::assert(false, haxe::shared_anon<haxe::PosInfos>("Main"s, "test/unit_testing/tests/Map/Main.hx"s, 58, "main"s));
+				break;
+			}
 		};
 	};
 
@@ -113,23 +105,16 @@ void Main::main() {
 	Main::assert(!intMap2->get(1).has_value(), haxe::shared_anon<haxe::PosInfos>("Main"s, "test/unit_testing/tests/Map/Main.hx"s, 70, "main"s));
 
 	std::shared_ptr<haxe::ds::IntMap<std::string>> tempMap1;
+	std::shared_ptr<haxe::ds::IntMap<std::string>> _g = std::make_shared<haxe::ds::IntMap<std::string>>();
 
-	{
-		std::shared_ptr<haxe::ds::IntMap<std::string>> _g = std::make_shared<haxe::ds::IntMap<std::string>>();
-
-		_g->set(1, "test"s);
-		tempMap1 = _g;
-	};
+	_g->set(1, "test"s);
+	tempMap1 = _g;
 
 	std::shared_ptr<haxe::ds::IntMap<std::string>> _intmap = tempMap1;
 	std::shared_ptr<haxe::ds::IntMap<std::string>> tempMap2;
+	std::shared_ptr<haxe::ds::IntMap<std::string>> map = _intmap->copyOG();
 
-	{
-		std::shared_ptr<haxe::ds::IntMap<std::string>> map = _intmap->copyOG();
-
-		tempMap2 = map;
-	};
-
+	tempMap2 = map;
 	Main::assert(tempMap2->get(1) == "test"s, haxe::shared_anon<haxe::PosInfos>("Main"s, "test/unit_testing/tests/Map/Main.hx"s, 75, "main"s));
 
 	std::shared_ptr<haxe::IMap<int, std::string>> _map2 = std::static_pointer_cast<haxe::IMap<int, std::string>>(_intmap->copyOG());

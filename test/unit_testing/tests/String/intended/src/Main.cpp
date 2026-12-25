@@ -108,64 +108,54 @@ void Main::main() {
 	Main::assert(StringTools::isSpace("\r"s, 0), haxe::shared_anon<haxe::PosInfos>("Main"s, "test/unit_testing/tests/String/Main.hx"s, 75, "main"s));
 	Main::assert(StringTools::isSpace("Hello world!"s, 5), haxe::shared_anon<haxe::PosInfos>("Main"s, "test/unit_testing/tests/String/Main.hx"s, 76, "main"s));
 
-	{
-		int it_offset = 0;
-		std::string it_s = "Hello"s;
-		std::string result = ""s;
+	int it_offset = 0;
+	std::string it_s = "Hello"s;
+	std::string result = ""s;
 
-		while(it_offset < (int)(it_s.size())) {
-			int tempRight = 0;
+	while(it_offset < (int)(it_s.size())) {
+		int tempRight = 0;
+		std::string s = it_s;
+		int index = it_offset++;
 
-			{
-				std::string s = it_s;
-				int index = it_offset++;
-
-				if((index < 0) || (index >= (int)(s.size()))) {
-					tempRight = -1;
-				} else {
-					tempRight = s.at(index);
-				};
-			};
-
-			result += tempRight;
+		if((index < 0) || (index >= (int)(s.size()))) {
+			tempRight = -1;
+		} else {
+			tempRight = s.at(index);
 		};
 
-		Main::assert(result == "Hello"s, haxe::shared_anon<haxe::PosInfos>("Main"s, "test/unit_testing/tests/String/Main.hx"s, 84, "main"s));
+		result += tempRight;
 	};
-	{
-		int it_offset = 0;
-		std::string it_s = "Hello"s;
-		int count = 0;
-		std::string result = ""s;
 
-		while(it_offset < (int)(it_s.size())) {
-			int n_value = 0;
-			int n_key = 0;
+	Main::assert(result == "Hello"s, haxe::shared_anon<haxe::PosInfos>("Main"s, "test/unit_testing/tests/String/Main.hx"s, 84, "main"s));
 
-			n_key = it_offset;
+	int it_offset = 0;
+	std::string it_s = "Hello"s;
+	int count = 0;
+	std::string result = ""s;
 
-			int tempRight1 = 0;
+	while(it_offset < (int)(it_s.size())) {
+		int n_value = 0;
+		int n_key = 0;
 
-			{
-				std::string s = it_s;
-				int index = it_offset++;
+		n_key = it_offset;
 
-				if((index < 0) || (index >= (int)(s.size()))) {
-					tempRight1 = -1;
-				} else {
-					tempRight1 = s.at(index);
-				};
-			};
+		int tempRight1 = 0;
+		std::string s = it_s;
+		int index = it_offset++;
 
-			n_value = tempRight1;
-			count += n_key;
-			result += n_value;
+		if((index < 0) || (index >= (int)(s.size()))) {
+			tempRight1 = -1;
+		} else {
+			tempRight1 = s.at(index);
 		};
 
-		Main::assert(count == 10, haxe::shared_anon<haxe::PosInfos>("Main"s, "test/unit_testing/tests/String/Main.hx"s, 96, "main"s));
-		Main::assert(result == "Hello"s, haxe::shared_anon<haxe::PosInfos>("Main"s, "test/unit_testing/tests/String/Main.hx"s, 97, "main"s));
+		n_value = tempRight1;
+		count += n_key;
+		result += n_value;
 	};
 
+	Main::assert(count == 10, haxe::shared_anon<haxe::PosInfos>("Main"s, "test/unit_testing/tests/String/Main.hx"s, 96, "main"s));
+	Main::assert(result == "Hello"s, haxe::shared_anon<haxe::PosInfos>("Main"s, "test/unit_testing/tests/String/Main.hx"s, 97, "main"s));
 	Main::assert(StringTools::lpad("Hello"s, "-"s, 10) == "-----Hello"s, haxe::shared_anon<haxe::PosInfos>("Main"s, "test/unit_testing/tests/String/Main.hx"s, 100, "main"s));
 	Main::assert(StringTools::lpad("Hello"s, "-="s, 10) == "-=-=-=Hello"s, haxe::shared_anon<haxe::PosInfos>("Main"s, "test/unit_testing/tests/String/Main.hx"s, 101, "main"s));
 	Main::assert(StringTools::lpad("Hello"s, ""s, 100) == "Hello"s, haxe::shared_anon<haxe::PosInfos>("Main"s, "test/unit_testing/tests/String/Main.hx"s, 102, "main"s));

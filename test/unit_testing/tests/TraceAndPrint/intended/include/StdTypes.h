@@ -4,6 +4,10 @@
 #include <functional>
 #include <memory>
 
+template<typename T>
+struct Iterator;
+
+
 // { hasNext: () -> Bool, next: () -> Iterator.T }
 template<typename T>
 struct Iterator {

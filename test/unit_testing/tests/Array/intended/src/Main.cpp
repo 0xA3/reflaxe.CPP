@@ -38,27 +38,17 @@ void Main::main() {
 	Main::assert((*arr) == (*arr), haxe::shared_anon<haxe::PosInfos>("Main"s, "test/unit_testing/tests/Array/Main.hx"s, 35, "main"s));
 
 	std::shared_ptr<std::deque<int>> tempRight;
+	std::shared_ptr<std::deque<int>> result = std::make_shared<std::deque<int>>(std::deque<int>{});
+	int _g = 0;
 
-	{
-		std::shared_ptr<std::deque<int>> result = std::make_shared<std::deque<int>>(std::deque<int>{});
+	while(_g < (int)(arr->size())) {
+		int obj = (*arr)[_g];
 
-		{
-			int _g = 0;
-
-			while(_g < (int)(arr->size())) {
-				int obj = (*arr)[_g];
-
-				++_g;
-
-				{
-					result->push_back(obj);
-				};
-			};
-		};
-
-		tempRight = result;
+		++_g;
+		result->push_back(obj);
 	};
 
+	tempRight = result;
 	Main::assert((*arr) == (*tempRight), haxe::shared_anon<haxe::PosInfos>("Main"s, "test/unit_testing/tests/Array/Main.hx"s, 36, "main"s));
 	Main::assert((int)(HxArray::filter<int>(arr.get(), [&](int i) mutable {
 		return i != 1;
@@ -66,13 +56,9 @@ void Main::main() {
 
 	std::shared_ptr<std::deque<int>> arr3 = std::make_shared<std::deque<int>>(std::deque<int>{ 1, 2, 3, 4, 5 });
 	int tempLeft = 0;
+	int fromIndex = 0;
 
-	{
-		int fromIndex = 0;
-
-		tempLeft = HxArray::indexOf<int>(arr3.get(), 2, fromIndex);
-	};
-
+	tempLeft = HxArray::indexOf<int>(arr3.get(), 2, fromIndex);
 	Main::assert(tempLeft == 1, haxe::shared_anon<haxe::PosInfos>("Main"s, "test/unit_testing/tests/Array/Main.hx"s, 43, "main"s));
 	HxArray::insert<int>(arr.get(), 0, 0);
 	Main::assert((int)(arr->size()) == 4, haxe::shared_anon<haxe::PosInfos>("Main"s, "test/unit_testing/tests/Array/Main.hx"s, 47, "main"s));
@@ -133,14 +119,10 @@ void Main::main() {
 
 	std::shared_ptr<std::deque<int>> stack = std::make_shared<std::deque<int>>(std::deque<int>{ 84, 29, 655 });
 	std::optional<int> tempMaybeNumber;
+	std::optional<int> result = stack->back();
 
-	{
-		std::optional<int> result = stack->back();
-
-		stack->pop_back();
-		tempMaybeNumber = result;
-	};
-
+	stack->pop_back();
+	tempMaybeNumber = result;
 	Main::assert(tempMaybeNumber == 655, haxe::shared_anon<haxe::PosInfos>("Main"s, "test/unit_testing/tests/Array/Main.hx"s, 87, "main"s));
 	Main::assert((int)(stack->size()) == 2, haxe::shared_anon<haxe::PosInfos>("Main"s, "test/unit_testing/tests/Array/Main.hx"s, 88, "main"s));
 	stack->push_back(333);
@@ -151,26 +133,19 @@ void Main::main() {
 	Main::assert((*stack)[2] == 333, haxe::shared_anon<haxe::PosInfos>("Main"s, "test/unit_testing/tests/Array/Main.hx"s, 90, "main"s));
 
 	bool tempBool = false;
+	int tempNumber = 0;
+	int fromIndex = 0;
 
-	{
-		int tempNumber = 0;
+	tempNumber = HxArray::indexOf<int>(stack.get(), 84, fromIndex);
 
-		{
-			int fromIndex = 0;
+	int index = tempNumber;
 
-			tempNumber = HxArray::indexOf<int>(stack.get(), 84, fromIndex);
-		};
-
-		int index = tempNumber;
-
-		if(index < 0) {
-			tempBool = false;
-		} else {
-			stack->erase(stack->begin() + index);
-			tempBool = true;
-		};
+	if(index < 0) {
+		tempBool = false;
+	} else {
+		stack->erase(stack->begin() + index);
+		tempBool = true;
 	};
-
 	if(tempBool) {
 		Main::assert((int)(stack->size()) == 2, haxe::shared_anon<haxe::PosInfos>("Main"s, "test/unit_testing/tests/Array/Main.hx"s, 94, "main"s));
 		Main::assert((*stack)[0] == 29, haxe::shared_anon<haxe::PosInfos>("Main"s, "test/unit_testing/tests/Array/Main.hx"s, 95, "main"s));
@@ -184,36 +159,24 @@ void Main::main() {
 	Main::assert((*ordered) == (*std::make_shared<std::deque<int>>(std::deque<int>{ 12, 9, 6, 3 })), haxe::shared_anon<haxe::PosInfos>("Main"s, "test/unit_testing/tests/Array/Main.hx"s, 103, "main"s));
 
 	std::optional<int> tempMaybeNumber1;
+	std::optional<int> result = ordered->front();
 
-	{
-		std::optional<int> result = ordered->front();
-
-		ordered->pop_front();
-		tempMaybeNumber1 = result;
-	};
-
+	ordered->pop_front();
+	tempMaybeNumber1 = result;
 	Main::assert(tempMaybeNumber1 == 12, haxe::shared_anon<haxe::PosInfos>("Main"s, "test/unit_testing/tests/Array/Main.hx"s, 106, "main"s));
 
 	std::shared_ptr<std::deque<int>> newArr = std::make_shared<std::deque<int>>(std::deque<int>{ 22, 44, 66, 88 });
 	std::shared_ptr<std::deque<int>> tempLeft5;
+	std::optional<int> end = std::nullopt;
 
-	{
-		std::optional<int> end = std::nullopt;
-
-		tempLeft5 = HxArray::slice<int>(newArr.get(), 1, end);
-	};
-
+	tempLeft5 = HxArray::slice<int>(newArr.get(), 1, end);
 	Main::assert((*tempLeft5) == (*std::make_shared<std::deque<int>>(std::deque<int>{ 44, 66, 88 })), haxe::shared_anon<haxe::PosInfos>("Main"s, "test/unit_testing/tests/Array/Main.hx"s, 110, "main"s));
 	Main::assert((*HxArray::slice<int>(newArr.get(), 2, 3)) == (*std::make_shared<std::deque<int>>(std::deque<int>{ 66 })), haxe::shared_anon<haxe::PosInfos>("Main"s, "test/unit_testing/tests/Array/Main.hx"s, 111, "main"s));
 
 	std::shared_ptr<std::deque<int>> tempLeft6;
+	std::optional<int> end = std::nullopt;
 
-	{
-		std::optional<int> end = std::nullopt;
-
-		tempLeft6 = HxArray::slice<int>(newArr.get(), -1, end);
-	};
-
+	tempLeft6 = HxArray::slice<int>(newArr.get(), -1, end);
 	Main::assert((*tempLeft6) == (*std::make_shared<std::deque<int>>(std::deque<int>{ 88 })), haxe::shared_anon<haxe::PosInfos>("Main"s, "test/unit_testing/tests/Array/Main.hx"s, 112, "main"s));
 	Main::assert((*HxArray::slice<int>(newArr.get(), -2, -1)) == (*std::make_shared<std::deque<int>>(std::deque<int>{ 66 })), haxe::shared_anon<haxe::PosInfos>("Main"s, "test/unit_testing/tests/Array/Main.hx"s, 113, "main"s));
 	Main::assert((*HxArray::slice<int>(newArr.get(), 0, 999999)) == (*std::make_shared<std::deque<int>>(std::deque<int>{ 22, 44, 66, 88 })), haxe::shared_anon<haxe::PosInfos>("Main"s, "test/unit_testing/tests/Array/Main.hx"s, 114, "main"s));
@@ -248,16 +211,13 @@ void Main::main() {
 
 	std::shared_ptr<std::deque<int>> itArr = std::make_shared<std::deque<int>>(std::deque<int>{ 1, 2, 3 });
 	int itArrSum = 0;
+	int _g = 0;
 
-	{
-		int _g = 0;
+	while(_g < (int)(itArr->size())) {
+		int a = (*itArr)[_g];
 
-		while(_g < (int)(itArr->size())) {
-			int a = (*itArr)[_g];
-
-			++_g;
-			itArrSum += a;
-		};
+		++_g;
+		itArrSum += a;
 	};
 
 	Main::assert(itArrSum == 6, haxe::shared_anon<haxe::PosInfos>("Main"s, "test/unit_testing/tests/Array/Main.hx"s, 148, "main"s));

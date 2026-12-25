@@ -33,12 +33,9 @@ public:
 
 			while(_g < _g1) {
 				_g++;
+				std::string x = s.substr(pos++, 1);
 
-				{
-					std::string x = s.substr(pos++, 1);
-
-					result->push_back(x);
-				};
+				result->push_back(x);
 			};
 
 			return result;
@@ -51,23 +48,18 @@ public:
 			int newPos = (int)(s.find(delimiter, (std::size_t)(pos)));
 
 			if(newPos == -1) {
-				{
-					std::string tempString;
+				std::string tempString;
+				int endIndex = -1;
 
-					{
-						int endIndex = -1;
-
-						if(endIndex < 0) {
-							tempString = s.substr(pos);
-						} else {
-							tempString = s.substr(pos, endIndex - pos);
-						};
-					};
-
-					std::string x = tempString;
-
-					result->push_back(x);
+				if(endIndex < 0) {
+					tempString = s.substr(pos);
+				} else {
+					tempString = s.substr(pos, endIndex - pos);
 				};
+
+				std::string x = tempString;
+
+				result->push_back(x);
 
 				break;
 			} else {
